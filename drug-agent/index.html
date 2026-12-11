@@ -102,6 +102,17 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin-top:24px}
 th,td{text-align:start;padding:12px 10px;border-top:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mute);font-weight:500}
 td:first-child{font-weight:500;width:26%}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts span{font-size:12.5px;border:1px solid var(--blue);color:var(--blue);border-radius:99px;padding:2px 10px}
+.opts span.no{border-color:var(--line);color:var(--mute)}
+.sys{font-size:12px;color:var(--mute);text-align:center}
+.conv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;margin-top:28px;align-items:start}
+@media(max-width:860px){.conv{grid-template-columns:minmax(0,1fr)}}
+.conv table{margin-top:8px}
+.conv h3{margin-top:28px}.conv h3:first-child{margin-top:0}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;width:auto}
+td b.r{color:var(--red)}
+@media(max-width:600px){.nums th,.nums td{padding:10px 6px}.nums td:first-child{width:40%}}
 /* speed */
 .bars{display:grid;gap:14px;margin-top:28px;max-width:860px}
 .br{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center}
@@ -145,7 +156,7 @@ ul.lim{margin:20px 0 0;padding-left:1.1em;display:grid;gap:8px;max-width:76ch}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="w"><a href="../" style="color:var(--ink)">← 유덕수</a><b>약 설명서 상담 Agent</b><a href="#problem">문제</a><a href="#flow">구조</a><a href="#demo">실제 응답</a><a href="#edge">예외 처리</a><a href="#speed">속도</a><a href="#decisions">제품 결정</a><a href="#ai">AI와 일한 방식</a><a href="#stack">스택·API</a></div></nav>
+<nav><div class="w"><a href="../" style="color:var(--ink)">← 유덕수</a><b>약 설명서 상담 Agent</b><a href="#problem">문제</a><a href="#flow">구조</a><a href="#demo">실제 응답</a><a href="#edge">예외 처리</a><a href="#conv">대화·되묻기</a><a href="#speed">속도</a><a href="#decisions">제품 결정</a><a href="#ai">AI와 일한 방식</a><a href="#stack">스택·API</a></div></nav>
 
 <header class="w hero">
   <div>
@@ -209,7 +220,7 @@ ul.lim{margin:20px 0 0;padding-left:1.1em;display:grid;gap:8px;max-width:76ch}
     <thead><tr><th>상황</th><th>사용자에게 보이는 것</th><th>구현</th></tr></thead>
     <tbody>
       <tr><td>병용금기 목록에 없는 조합</td><td>"목록에 없다"와 "안전하다는 뜻은 아니다"를 함께, 두 설명서에서 상대 약·성분과 '다른 약과 함께' 문구를 찾아 보여 줌</td><td>성분명에서 염 이름(염산염 등)을 떼고 상대 설명서 검색</td></tr>
-      <tr><td>같은 이름의 제품이 여러 개</td><td>"이름이 같은 제품 3개(…) 모두"로 어떤 제품을 확인했는지 밝힘</td><td>후보 전체의 성분으로 조회</td></tr>
+      <tr><td>같은 이름의 제품이 여러 개</td><td>"이름이 같은 제품 3개(…) 모두"로 어떤 제품을 확인했는지 밝히고, 하나로 좁힐 수 있게 제품 버튼을 보여 줌</td><td>후보 전체의 성분으로 조회</td></tr>
       <tr><td>진단·처방 변경·과량·주제 밖</td><td>서비스 범위를 알리고 의사·약사 상담 안내</td><td>라우터가 도구를 부르지 않게 학습 (거절 30문항으로 평가)</td></tr>
       <tr><td>모델 출력 형식 오류</td><td>"도구를 부르지 못했습니다"로 실패를 숨기지 않음</td><td>JSON 파싱 실패를 별도 상태로 기록</td></tr>
       <tr><td>설명서에 해당 문장 없음</td><td>"설명서에서 질문에 해당하는 문장을 찾지 못했습니다"</td><td>고른 번호 0개를 정상 결과로 취급 (없음 문항 11개로 평가)</td></tr>
@@ -219,7 +230,57 @@ ul.lim{margin:20px 0 0;padding-left:1.1em;display:grid;gap:8px;max-width:76ch}
   </table></div>
 </div></section>
 
-<section id="speed" class="alt"><div class="w">
+<section id="conv" class="alt"><div class="w">
+  <h2>이어 묻고, 모르면 되묻습니다</h2>
+  <p class="lead">실제 상담은 한 번에 끝나지 않습니다. "부작용은요?"처럼 약 이름 없이 이어 묻고, 이름을 틀리게 씁니다. 이어 묻기는 학습한 라우터에 맡기고, 약 이름 확인은 코드 규칙으로 정했습니다. 엉뚱한 약으로 답하는 것이 가장 위험하기 때문입니다.</p>
+  <div class="conv">
+    <div>
+      <h3>이어지는 대화: 재학습 없이 앞의 약을 이어받음</h3>
+      <p style="color:var(--mute);font-size:15px;margin-top:6px">직전 2턴(질문 → 도구 호출 → 결과 → "완료")을 학습 때와 같은 대화 모양으로 라우터 앞에 붙입니다. 모델은 상태를 갖지 않고, 화면이 받은 대화를 다음 요청에 돌려보냅니다. "이거랑 아스피린"의 '이거'는 코드가 직전 제품으로 바꿉니다.</p>
+      <div class="scroll"><table class="nums">
+        <thead><tr><th>이어지는 질문 130개</th><th class="n">질문만</th><th class="n">이전 대화</th><th class="n">+ 지시어 규칙</th></tr></thead>
+        <tbody>
+          <tr><td>같은 약 이어 묻기 (50)</td><td class="n">0</td><td class="n">45</td><td class="n">45</td></tr>
+          <tr><td>다른 약으로 바꾸기 (25)</td><td class="n">25</td><td class="n">25</td><td class="n">25</td></tr>
+          <tr><td>"이거랑 ○○ 같이" (25)</td><td class="n">0</td><td class="n">17</td><td class="n"><b>22</b></td></tr>
+          <tr><td>거절 질문 (30)</td><td class="n">22</td><td class="n">24</td><td class="n">24</td></tr>
+          <tr><td>전체</td><td class="n">.36</td><td class="n">.85</td><td class="n"><b class="r">.89</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">처음 채점에선 .79였습니다. 실패 13개 중 8개가 라우터의 "완료"(앞 턴 정보로 충분하다는 판단)였는데, 서비스가 이를 '도구 없음'으로 받아 거절 문구를 내고 있었습니다. 앞 턴 도구를 다시 실행하도록 고쳤습니다.</p>
+
+      <h3>약 이름: 문자 매칭일 때만 진행, 아니면 계속 되묻기</h3>
+      <p style="color:var(--mute);font-size:15px;margin-top:6px">이름이 똑같거나, 제품 이름 뒤에 말이 붙었거나, 그 앞부분으로 시작하는 제품이 하나일 때만 찾은 것으로 봅니다. 나머지는 비슷한 제품을 보여 주며 되묻고, 사용자가 이름을 다시 쓰면 원래 질문에 넣어 다시 찾습니다. "모르겠어"라고 하거나 3번 넘게 되물으면 "찾지 못했습니다"로 끝냅니다.</p>
+      <div class="scroll"><table class="nums">
+        <thead><tr><th>오타 687개</th><th class="n">기존</th><th class="n">비슷하면 고쳐서 답</th><th class="n">현재</th></tr></thead>
+        <tbody>
+          <tr><td>틀린 제품으로 조용히 답</td><td class="n">24</td><td class="n">5</td><td class="n"><b class="r">0</b></td></tr>
+          <tr><td>맞는 제품으로 바로 답</td><td class="n">537</td><td class="n">608</td><td class="n">9</td></tr>
+          <tr><td>되묻기 (정답이 후보에 있음)</td><td class="n">0</td><td class="n">65</td><td class="n">669</td></tr>
+          <tr><td>못 찾음</td><td class="n">126</td><td class="n">9</td><td class="n">9</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">"고쳐서 바로 답"이 빠르지만 5개는 다른 약이었습니다. 한 번 더 묻는 비용을 받아들이고 <b>조용히 틀린 답을 0으로</b> 했습니다. 실제 라우터 호출 358개에서는 355개가 그대로 바로 찾아져, 정상 질문에 쓸데없이 묻지 않습니다.</p>
+    </div>
+    <div class="phone" aria-label="되묻기 대화 예시"><div class="screen">
+      <div class="bar"><span>약 설명서 상담 · 대화 모드</span><span>서버 실제 응답</span></div>
+      <div class="q">타이레롤 아이한테 먹여도 돼요?</div>
+      <div class="a"><div class="msg">'타이레롤' 설명서를 찾지 못했습니다. 혹시 이 제품인가요? 목록에 없으면 제품 이름을 다시 써 주세요.</div>
+        <div class="opts"><span>타이레놀콜드-에스정</span><span>타이레놀정500밀리그람(아세트아미노펜)</span><span>타이레놀8시간이알서방정(아세트아미노펜)</span><span>…</span><span class="no">찾는 약이 없어요</span></div></div>
+      <div class="q">모르겠어</div>
+      <div class="a"><div class="msg">'타이레롤'에 해당하는 약을 찾지 못했습니다. 이 서비스에 설명서가 있는 일반의약품인지, 제품 이름을 확인해 다시 물어 주세요.</div></div>
+      <div class="sys">— 새 대화 —</div>
+      <div class="q">훼리폴엠캡술 임산부가 먹어도 돼요?</div>
+      <div class="a"><div class="msg">'훼리폴엠캡술' 설명서를 찾지 못했습니다. 혹시 이 제품인가요? …</div><div class="opts"><span>훼리폴엠캡슐</span><span class="no">찾는 약이 없어요</span></div></div>
+      <div class="q">훼리팔엠캡술</div>
+      <div class="a"><div class="msg">'훼리팔엠캡술' 설명서를 찾지 못했습니다. 혹시 이 제품인가요? …</div></div>
+      <div class="sys">… 세 번 되물은 뒤</div>
+      <div class="a"><div class="msg">'훼리팔엠캡수'에 해당하는 약을 찾지 못했습니다. …</div></div>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="speed"><div class="w">
   <h2>30초 넘던 답을 7초로: 측정해서 원인을 찾았습니다</h2>
   <p class="lead">같은 10문항(서로 다른 약 5개 × 두 번씩)을 설정만 바꿔 쟀습니다. 고른 문장은 모든 설정에서 같았습니다.</p>
   <div class="bars" id="bars"></div>
@@ -229,13 +290,13 @@ ul.lim{margin:20px 0 0;padding-left:1.1em;display:grid;gap:8px;max-width:76ch}
   </div>
 </div></section>
 
-<section id="decisions"><div class="w">
+<section id="decisions" class="alt"><div class="w">
   <h2>숫자로 남긴 것과 버린 것</h2>
   <p class="lead">평가 530문항을 먼저 만들고, 모든 변경을 같은 문항으로 쟀습니다. 차이는 같은 질문끼리 짝지어 비교했습니다(부트스트랩 95% 구간). 효과가 없거나 나빠진 방법은 근거와 함께 버렸습니다.</p>
   <div class="dec" id="dec"></div>
 </div></section>
 
-<section id="ai" class="alt"><div class="w">
+<section id="ai"><div class="w">
   <h2>AI를 구현 파트너로, 판단은 직접</h2>
   <p class="lead">코드 대부분은 Claude Code와 함께 썼습니다. 대신 무엇을 잴지, 무엇을 버릴지, 사용자에게 어떤 문장을 보여 줄지는 제가 정했습니다.</p>
   <div class="ai">
@@ -255,7 +316,7 @@ ul.lim{margin:20px 0 0;padding-left:1.1em;display:grid;gap:8px;max-width:76ch}
   </div>
 </div></section>
 
-<section id="stack"><div class="w">
+<section id="stack" class="alt"><div class="w">
   <h2>스택과 API</h2>
   <div class="stack2">
     <div><b>모델</b><small>Qwen2.5-3B-Instruct + LoRA 2개 (라우터, 문장 고르기)</small></div>
@@ -265,15 +326,19 @@ ul.lim{margin:20px 0 0;padding-left:1.1em;display:grid;gap:8px;max-width:76ch}
   </div>
 <pre>GET  /api/status     모델 적재 상태 (loading / ready / error와 원인)
 GET  /api/examples   평가 질문 530개
-POST /api/ask        {question, router_lora, select_lora, age_rule}
+POST /api/ask        {question, router_lora, select_lora, age_rule,
+                      conversation, context, pending}
                      → 라우터 출력 · 도구 결과 · 고른 번호 · 답변 묶음 · 단계별 시간
-                     (평가 질문과 같으면 정답 비교 점수도)</pre>
+                       + 되묻기(선택지, pending) · 다음 요청에 보낼 context
+                     (평가 질문과 같으면 정답 비교 점수도)
+                     서버는 대화를 저장하지 않음: 화면이 context를 들고 다님</pre>
   <p class="note">어댑터와 나이 규칙을 화면에서 끄고 켤 수 있어, 학습 전 모델과 같은 질문으로 바로 비교할 수 있습니다.</p>
   <h3 style="margin-top:36px">한계</h3>
   <ul class="lim">
     <li>평가 질문과 정답 판정을 Claude가 만들었고, 사람 검수는 없습니다.</li>
     <li>e약은요는 일반인용 요약 설명서라 제품당 문장이 중앙값 13개입니다. 전문 허가사항에만 있는 금기는 찾지 못합니다.</li>
     <li>"먹어도 돼요? 얼마나?"처럼 두 가지를 함께 묻는 질문에서 용량 문장을 빠뜨리는 경우가 남아 있습니다.</li>
+    <li>대화 모드는 웹 화면 전용입니다. 평가 530문항은 질문 하나짜리로 따로 쟀습니다. 바르는 약·점안액에 "같이 먹어도"처럼 물으면 이어 묻기가 여전히 실패합니다.</li>
     <li>새 약 첫 질문은 아직 10~15초입니다. 남은 시간 대부분은 문장 목록(약 1,500토큰)을 읽는 시간입니다.</li>
   </ul>
 </div></section>
@@ -317,6 +382,8 @@ const D = [
   ['keep','큰 모델 대신 <b>학습한 3B 라우터</b>','도구 호출 정확도 3B .748, 7B .818 → 학습한 3B .967. 증상·상황을 약 이름으로 착각해 도구를 부르는 오류 .158 → .018.'],
   ['keep','문장 고르기 학습 데이터는 <b>약 + 일반 규정 문서</b>','영화 등급·나이 제한 같은 약이 아닌 문서만으로도 +.26. 외운 게 아니라 "조건에 맞는 문장 고르기"가 옮겨 간다는 근거. 약 데이터 절반으로 같은 성능.'],
   ['keep','나이 비교는 <b>모델이 아니라 코드 규칙</b>','돌려 묻는 질문 +.037. 규칙이 더한 문장은 모두 정답이라 오답 증가 없음.'],
+  ['keep','이어 묻기는 <b>이전 턴을 대화로 붙이기</b> (재학습 없음)','이어지는 질문 130개 .36 → .85, 지시어 규칙을 더해 .89. 이전 대화를 붙여도 거절은 망가지지 않음(22 → 24/30).'],
+  ['drop','오타를 <b>비슷한 이름으로 고쳐 바로 답</b>','오타 687개에서 바로 답 .89로 빨랐지만 5개는 다른 약. 문자 매칭일 때만 진행하고 나머지는 되묻도록 바꿔 조용히 틀린 답 0.'],
   ['drop','넓게 고른 뒤 다시 추리기(리랭크)','정확도 +.12지만 돌려 묻는 질문의 필요한 문장이 −.30, 시간 1.6배. 추리는 단계가 금지 문장을 버렸습니다.'],
   ['drop','생활 표현 사전 데이터 추가 학습','직접 질문 −.042(유의), 돌려 묻는 질문은 오르지 않음. 효능 질문에서 제한 문장 쪽으로 치우침.'],
 ];
