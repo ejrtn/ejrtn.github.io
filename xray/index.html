@@ -109,7 +109,7 @@ a{color:var(--accent)}
     </div>
     <p class="small">코드: <a href="https://github.com/ejrtn/healthcare/tree/main/image/xray">github.com/ejrtn/healthcare/image/xray</a> · 결과 원본 <a href="https://github.com/ejrtn/healthcare/tree/main/image/xray/results">results/</a></p>
     <div class="headline">
-      <div class="big"><div class="v"><b>.794</b> vs .786</div><div class="l">다른 병원(NIH) 평균 AUROC, CNN vs ViT. 차이 −.008 [−.012, −.005]</div></div>
+      <div class="big"><div class="v"><b>.794</b> vs .786</div><div class="l">다른 병원(NIH) 평균 AUROC, CNN vs ViT. 차이 −.008 [−.012, −.005], 학습 seed 3개 모두 같은 결론</div></div>
       <div class="big"><div class="v">.008 → <b>.037</b></div><div class="l">사전학습을 빼면 두 구조의 차이가 4.5배로 커짐</div></div>
       <div class="big"><div class="v"><b>1.6배</b></div><div class="l">ViT 학습 속도 (같은 T4, 같은 batch: 1.11시간 vs 1.77시간)</div></div>
     </div>
@@ -136,7 +136,7 @@ a{color:var(--accent)}
   </section>
 
   <section class="s" id="results">
-    <header><div class="eyebrow">Results</div><h2>다른 병원(NIH) 질병별 AUROC</h2><p class="small muted">사전학습 모델, seed 42. 막대는 0.5(무작위)부터 그렸습니다.</p></header>
+    <header><div class="eyebrow">Results</div><h2>다른 병원(NIH) 질병별 AUROC</h2><p class="small muted">사전학습 모델, seed 42 (seed 3개 반복은 아래). 막대는 0.5(무작위)부터 그렸습니다.</p></header>
     <div class="body">
       <div class="legend"><span><i style="background:var(--accent)"></i>CNN (ConvNeXt-T)</span><span><i style="background:var(--vit)"></i>ViT (ViT-S/16)</span></div>
       <div class="bars">
@@ -152,7 +152,8 @@ a{color:var(--accent)}
       <div class="axis"><div></div><div><span>0.5</span><span>0.6</span><span>0.7</span><span>0.8</span><span>0.9</span></div></div>
       <ul class="plain">
         <li><b>다른 병원에서 CNN이 조금 낫습니다.</b> 7개 중 6개 질병에서 CNN이 높고, 가장 큰 차이는 기흉(−.025)입니다. 기흉은 폐 가장자리의 얇은 선이라 가까운 영역을 촘촘히 보는 합성곱에 유리하다는 해석과 맞습니다. 사진 전체 비율을 보는 심비대는 차이가 작습니다(−.008).</li>
-        <li><b>같은 병원 test(202장)는 판단할 수 없습니다.</b> 구간이 ±.03이라 차이 −.016 [−.049, +.015]가 0을 포함합니다.</li>
+        <li><b>학습 seed를 바꿔도 유지됩니다.</b> seed 42·43·44로 다시 학습하니 차이가 −.008, −.009, −.006으로 세 번 모두 구간이 0을 포함하지 않았습니다(평균 −.0077 ± .0016). seed 간 흔들림(sd .002~.004)보다 차이가 큽니다. 다만 질병 하나의 .01 차이는 seed 흔들림 안에 있어, seed 42에서 ViT가 높았던 경화(+.010)는 평균하면 차이가 없었습니다. 세 seed 모두 CNN이 높은 건 기흉·폐렴·무기폐·흉수입니다.</li>
+        <li><b>같은 병원 test(202장)는 판단할 수 없습니다.</b> 구간이 ±.03이라 차이 −.016 [−.049, +.015]가 0을 포함합니다. seed 3개에서도 부호는 모두 CNN 쪽이지만 구간이 0을 넘은 건 1번뿐입니다.</li>
         <li><b>다른 병원으로 갈 때 떨어지는 폭은 비슷합니다</b> (CNN −.061, ViT −.053). "Transformer가 다른 병원에서 더 강하다"는 근거는 나오지 않았습니다.</li>
       </ul>
     </div>
@@ -246,7 +247,7 @@ a{color:var(--accent)}
     <header><div class="eyebrow">Limits</div><h2>먼저 말해 둘 한계</h2></header>
     <div class="body">
       <ul class="plain limits">
-        <li>seed가 1개입니다. bootstrap 구간은 test 사진의 흔들림만 반영하고 학습 seed의 흔들림은 반영하지 않습니다. .008 차이가 seed를 바꿔도 유지되는지는 확인하지 않았습니다.</li>
+        <li>학습 seed 반복(3개)은 사전학습 CNN·ViT 비교에만 했습니다. 처음부터 학습한 2×2(.037 차이)는 30 epoch라 seed 1개입니다. seed 반복에서는 검증 분할을 고정하고 학습 무작위성만 바꿨습니다.</li>
         <li>두 모델의 검증 곡선 모양이 달라(CNN은 5 epoch에서 정점 후 과적합, ViT는 7까지 상승) 8 epoch 고정이 어느 한쪽에 유리했을 수 있습니다.</li>
         <li>처음부터 학습은 약한 증강과 30 epoch로 했습니다. ViT는 강한 증강과 긴 학습에 더 의존한다고 알려져 있어 이 설정이 ViT에 불리할 수 있습니다.</li>
         <li>CheXpert는 이미 줄인 small 버전에서, NIH는 원본에서 줄였습니다. 해상도·압축 방식(JPG vs PNG) 차이가 병원 차이에 섞여 있을 수 있습니다.</li>
