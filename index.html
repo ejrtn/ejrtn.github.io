@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
     <span class="btn">dlstn153@naver.com</span>
     <button class="copy" id="copy" type="button">이메일 복사</button>
   </div>
-  <div class="figs"><div class="fig"><b>49.5 → 7.7초</b><span>의약품 상담 응답 시간</span><small>노트북, 같은 10문항 평균</small></div><div class="fig"><b>24 → 0건</b><span>오타 때문에 다른 약으로 답한 경우</span><small>오타 질문 687개</small></div><div class="fig"><b>3번 중 3번</b><span>학습을 반복해도 유지된 CNN 우위</span><small>다른 병원 X-ray 25,596장</small></div></div>
+  <div class="figs"><div class="fig"><b>49.5 → 7.7초</b><span>의약품 상담 응답 시간</span><small>노트북, 같은 10문항 평균</small></div><div class="fig"><b>.206 → .743</b><span>돌려 묻는 질문에서 필요한 문장을 찾은 비율</span><small>학습 전 3B와 최종 모델, 같은 200문항</small></div><div class="fig"><b>3번 중 3번</b><span>학습을 반복해도 유지된 CNN 우위</span><small>다른 병원 X-ray 25,596장</small></div></div>
   <dl class="skills"><dt>모델</dt><dd>PyTorch, timm, 전이학습, LoRA 파인튜닝, Grad-CAM</dd><dt>LLM</dt><dd>Agent 도구 호출, RAG, llama.cpp, vLLM, GPT-4o-mini Vision</dd><dt>서비스</dt><dd>Python, FastAPI, MySQL, 공공데이터 API</dd><dt>평가</dt><dd>외부 데이터 검증, bootstrap 신뢰구간, seed 반복</dd></dl>
 </header>
 <main>
@@ -130,9 +130,9 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
         <div><b class="lab">해결</b><p>프롬프트 캐시로 23.4초까지 줄이고, 노트북 내장 GPU를 써서 7.7초로 낮췄습니다.</p></div>
       </article>
       <article class="pb">
-        <div class="hd"><h4>약 이름 오타를 다른 약으로 답함</h4><div class="res"><b>24 → 0건</b><span>오타 687개 중 다른 약으로 이어진 경우</span></div></div>
-        <div><b class="lab">문제</b><p>한 글자만 틀린 약 이름 687개를 넣자 24개는 다른 약의 설명서로 이어졌습니다.</p></div>
-        <div><b class="lab">해결</b><p>이름이 문자로 맞을 때만 답하고, 아니면 후보를 보여 주며 되묻습니다. 669개는 한 번 더 묻게 되지만 틀린 약을 답하지 않는 쪽을 택했습니다.</p></div>
+        <div class="hd"><h4>약 이름을 틀리게 쓰는 경우</h4><div class="res"><b>바로 답 → 되묻기</b><span>이름이 맞지 않을 때의 동작</span></div></div>
+        <div><b class="lab">문제</b><p>이름을 조금 틀리게 썼을 때 비슷한 다른 약으로 답하면 위험합니다.</p></div>
+        <div><b class="lab">해결</b><p>이름이 문자로 맞을 때만 답하고, 아니면 후보를 보여 주며 되묻습니다. 실제 데모에 "타이레롤"을 넣으면 타이레놀 제품들을 보여 주고 어떤 약인지 묻습니다.</p></div>
       </article>
     <div class="end"><div><h4>배운 점</h4><p>모델에는 도구와 문장을 고르는 일만 맡기고 나이 비교와 답변 표시는 코드에 두었습니다. 단계가 나뉘어 있어 어디서 틀렸는지 바로 찾을 수 있었습니다.</p></div><div><h4>한계와 다음</h4><p>평가 질문과 정답 판정은 LLM으로 만들고 다른 모델로 교차 점검했습니다. 사람이 검수한 정답은 아닙니다.</p></div></div>
   </div>
@@ -201,8 +201,8 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
         <div><b class="lab">해결</b><p>이름은 묻지 않고 각인, 색상, 모양, 제형만 읽게 했습니다. 약은 읽은 특성을 식약처 약 정보와 비교해 찾습니다.</p></div>
       </article>
       <article class="pb">
-        <div class="hd"><h4>'T'를 '1'로 읽음</h4><div class="res"><b>T ↔ 1</b><span>같은 묶음으로 비교</span></div></div>
-        <div><b class="lab">문제</b><p>GPT가 각인의 글자 'T'를 모양이 비슷한 숫자 '1'로 잘못 읽었습니다.</p></div>
+        <div class="hd"><h4>GPT가 'T'를 '1'로 잘못 읽음</h4><div class="res"><b>T ↔ 1</b><span>같은 묶음으로 비교</span></div></div>
+        <div><b class="lab">문제</b><p>GPT-4o-mini가 각인의 글자 'T'를 모양이 비슷한 숫자 '1'로 잘못 읽었습니다.</p></div>
         <div><b class="lab">해결</b><p>헷갈리기 쉬운 글자를 T·I·1·L처럼 묶고, 묶음 안의 다른 글자로 바꾼 각인도 함께 비교합니다.</p></div>
       </article>
       <article class="pb">
