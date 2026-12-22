@@ -184,7 +184,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
     <figure><img src="img/pill-demo.jpg" width="884" height="566" loading="lazy" alt="알약 앞뒤 사진 두 장에서 각인 CRED, 검정, 타원형, 연질캡슐을 읽고 후보 세 개를 보여 주는 화면"><figcaption>실제 서비스 화면. 앞뒤 사진에서 각인, 색상, 모양, 제형을 읽고 점수가 높은 후보 3개를 보여 줍니다.</figcaption></figure>
     <div class="tx">
       <div><h3>개요</h3><p>처방전과 복약, 건강 기록을 관리하는 웹 서비스입니다. 그중 알약 앞뒤 사진을 올리면 식약처 약 정보와 비교해 후보 3개를 찾아 주는 기능을 맡았습니다.</p></div>
-      <div><h3>맡은 일</h3><ul><li>알약 사진 업로드부터 특성 읽기, 후보 조회, 점수 계산, 결과 저장까지</li><li>효능·사용법이 비어 있는 약은 LLM으로 채우고 출처를 AI로 표시</li><li>식약처 API 연동과 매주 자동 업데이트</li><li>회원가입, 구글·네이버 로그인, 혈압·혈당 기록 화면</li></ul></div>
+      <div><h3>맡은 일</h3><ul><li>알약 사진 업로드부터 특성 읽기, 후보 조회, 점수 계산, 결과 저장까지</li><li>효능·사용법이 비어 있는 약은 LLM으로 채우고 출처를 AI로 표시</li><li>식약처 API 연동, 매주 자동 업데이트 구현 (실제 동작은 확인 못 함)</li><li>회원가입, 구글·네이버 로그인, 혈압·혈당 기록 화면</li></ul></div>
       <div><h3>기술</h3><p>GPT-4o-mini Vision, FastAPI, MySQL, 식약처 낱알식별·e약은요 API</p></div>
     </div>
   </div>
