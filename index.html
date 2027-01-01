@@ -66,6 +66,11 @@ section{border-top:1px solid var(--line);padding-block:64px}
 figure{margin:0;display:grid;gap:8px}
 figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block}
 figcaption{font-size:13px;color:var(--mute)}
+.shots{margin-top:36px}.shots>h3{margin-bottom:12px}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sg a{display:block;aspect-ratio:16/11;overflow:hidden;border:1px solid var(--line);border-radius:10px;max-width:100%}
+.sg img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block;border:0;border-radius:0}
+.sg b{font-size:15px}
 .tx{display:grid;gap:22px}
 .tx h3{font-size:18px;margin-bottom:6px}
 .tx ul{padding-left:1.1em;display:grid;gap:5px}
@@ -82,8 +87,8 @@ figcaption{font-size:13px;color:var(--mute)}
 .end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;background:var(--soft);border-radius:12px;padding:22px 24px;margin-top:10px;font-size:15px}
 .end h4{font-size:15px;margin-bottom:4px}
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);font-size:14px}
-@media(max-width:820px){.ov,.pb,.end,.cr{grid-template-columns:minmax(0,1fr)}section{padding-block:48px}header{padding-block:44px 44px}}
-@media(max-width:560px){.figs{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr);gap:0}.skills dd{margin-bottom:10px}}
+@media(max-width:820px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}.ov,.pb,.end,.cr{grid-template-columns:minmax(0,1fr)}section{padding-block:48px}header{padding-block:44px 44px}}
+@media(max-width:560px){.sg{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr);gap:0}.skills dd{margin-bottom:10px}}
 </style>
 </head>
 <body>
@@ -120,6 +125,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
       <div><h3>기술</h3><p>FastAPI, Tortoise ORM, MySQL, Redis, Docker Compose, nginx, AWS, GitHub Actions</p></div>
     </div>
   </div>
+  <div class="shots"><h3>서비스 화면</h3><div class="sg"><figure><a href="img/c9-login.jpg"><img src="img/c9-login.jpg" width="1000" height="571" loading="lazy" alt="로그인 화면: 이메일 로그인, 구글·네이버 로그인"></a><figcaption><b>로그인</b><br>이메일 로그인, 구글·네이버 로그인</figcaption></figure><figure><a href="img/c9-dashboard.jpg"><img src="img/c9-dashboard.jpg" width="1000" height="893" loading="lazy" alt="대시보드 화면: 혈압·혈당 지표와 오늘 복약·알림을 한 화면에"></a><figcaption><b>대시보드</b><br>혈압·혈당 지표와 오늘 복약·알림을 한 화면에</figcaption></figure><figure><a href="img/c9-mission.jpg"><img src="img/c9-mission.jpg" width="1000" height="830" loading="lazy" alt="하루 건강 미션 화면: 알람·AI 추천·직접 입력을 한 목록으로, 달성률 표시"></a><figcaption><b>하루 건강 미션</b><br>알람·AI 추천·직접 입력을 한 목록으로, 달성률 표시</figcaption></figure><figure><a href="img/c9-glucose.jpg"><img src="img/c9-glucose.jpg" width="1000" height="676" loading="lazy" alt="혈당 기록 화면: 공복·식후 2시간·취침 전 기록과 오늘 기록 상태"></a><figcaption><b>혈당 기록</b><br>공복·식후 2시간·취침 전 기록과 오늘 기록 상태</figcaption></figure><figure><a href="img/c9-health.jpg"><img src="img/c9-health.jpg" width="1000" height="1328" loading="lazy" alt="건강 프로필 화면: 키·체중·수면·흡연·음주·운동 입력, 가이드의 입력값"></a><figcaption><b>건강 프로필</b><br>키·체중·수면·흡연·음주·운동 입력, 가이드의 입력값</figcaption></figure><figure><a href="img/c9-guide.jpg"><img src="img/c9-guide.jpg" width="714" height="1229" loading="lazy" alt="생활 안내 가이드 화면: 저장된 가이드를 먼저 보여 주고 새 가이드는 백그라운드 생성"></a><figcaption><b>생활 안내 가이드</b><br>저장된 가이드를 먼저 보여 주고 새 가이드는 백그라운드 생성</figcaption></figure></div></div>
   <div class="pbs">
     <h3>문제와 해결</h3>
       <article class="pb">
@@ -158,6 +164,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
       <div><h3>기술</h3><p>Qwen2.5-3B, LoRA, llama.cpp, vLLM, FastAPI, MCP, pytest, GitHub Actions</p></div>
     </div>
   </div>
+
   <div class="pbs">
     <h3>문제와 해결</h3>
       <article class="pb">
