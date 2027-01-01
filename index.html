@@ -92,7 +92,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
   <span class="role">서버·웹 개발 2년 5개월 · LLM 서비스</span>
   <h1>유덕수</h1>
   <p class="head">서버와 화면을 만들고, 필요한 곳에 LLM을 붙여, 직접 재서 검증합니다</p>
-  <div class="intro"><p>빅데이터 회사에서 2년 5개월 동안 Spring Boot·Node.js·React로 분석 솔루션을 개발해 사내 서버에 배포했고, 폐쇄망 분석 시스템을 Python·SQL·crontab으로 유지보수했습니다.</p><p>이후 LLM까지 영역을 넓혀 의약품 상담 Agent를 데이터 준비부터 학습, 평가, API 서버, 웹 화면까지 혼자 만들었습니다. 팀 프로젝트(4명, 팀장)에서는 헬스케어 웹 서비스의 회원·인증, 건강 기록, 알약 업로드를 맡아 AWS에 배포했습니다.</p><p>평균 점수만 보지 않습니다. 실패한 사례를 찾아 원인을 확인하고, 고친 뒤 같은 조건으로 다시 잽니다. 효과가 없던 방법은 근거와 함께 버립니다.</p></div>
+  <div class="intro"><p>빅데이터 회사에서 2년 5개월 동안 Spring Boot·Node.js·React로 분석 솔루션을 개발해 사내 서버에 배포했고, 폐쇄망 분석 시스템을 Python·SQL·crontab으로 유지보수했습니다.</p><p>팀 프로젝트(4명, 팀장)에서 헬스케어 웹 서비스를 만들어 AWS에 배포했고, 회원 기능 전체와 건강 기록, 알약 업로드를 맡았습니다. 이어서 혼자 의약품 상담 Agent를 만들며 LLM을 직접 학습하고 FastAPI로 서빙했습니다.</p><p>평균 점수만 보지 않습니다. 실패한 사례를 찾아 원인을 확인하고, 고친 뒤 같은 조건으로 다시 잽니다. 효과가 없던 방법은 근거와 함께 버립니다.</p></div>
   <div class="contact">
     <a class="btn p" href="yudeoksu-portfolio.pdf">PDF로 보기</a>
     <a class="btn" href="https://github.com/ejrtn">GitHub</a>
@@ -115,9 +115,9 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
   <div class="ov">
     <figure><img src="img/pill-demo.jpg" width="884" height="566" loading="lazy" alt="알약 앞뒤 사진 두 장을 올리면 각인, 색상, 모양, 제형을 읽고 후보 세 개를 보여 주는 화면"><figcaption>실제 서비스 화면(알약 업로드). 사진 두 장을 올리면 후보 3개를 보여 주고 복용약으로 등록합니다.</figcaption></figure>
     <div class="tx">
-      <div><h3>개요</h3><p>처방전과 복약, 혈압·혈당 같은 건강 기록을 관리하는 웹 서비스입니다. 팀장으로 필수·선택 기능을 모두 구현했고, 저는 회원·인증, 건강 기록, 알약 업로드의 API와 화면을 맡았습니다.</p></div>
-      <div><h3>맡은 일</h3><ul><li>팀장 (4명, 1개월), 필수·선택 기능 모두 구현, AWS에 배포해 무료 도메인으로 휴대폰·PC 테스트</li><li>회원가입(이메일 인증), 아이디·비밀번호 찾기, 회원정보 변경, 탈퇴, 구글·네이버 로그인</li><li>JWT + Redis 세션 인증, 건강 프로필·혈압·혈당 기록 API와 화면, 대시보드</li><li>알약 사진 업로드(GPT-4o-mini API 연동)와 업로드 기록, LLM 생활 가이드 백그라운드 생성</li><li>pre-commit 추가, 팀 CI(ruff lint·format) 통과하도록 정리</li></ul></div>
-      <div><h3>기술</h3><p>FastAPI, Tortoise ORM, MySQL, Redis, MongoDB, Docker Compose, nginx, AWS, GitHub Actions</p></div>
+      <div><h3>개요</h3><p>처방전과 복약, 혈압·혈당 같은 건강 기록을 관리하는 웹 서비스입니다. 팀장으로 필수·선택 기능을 모두 구현했고, 저는 회원 기능 전체와 건강정보·혈당·혈압, 하루 건강 미션, 알약 업로드를 맡았습니다.</p></div>
+      <div><h3>맡은 일</h3><ul><li>팀장 (4명, 1개월), 필수·선택 기능 모두 구현, AWS에 배포해 무료 도메인으로 휴대폰·PC 테스트</li><li>회원 기능 전체: 회원가입(이메일 인증), 로그인(JWT + Redis 세션), 구글·네이버 로그인, 마이페이지(정보·비밀번호 변경, 아이디·비밀번호 찾기, 탈퇴, 알림 설정)</li><li>건강정보(질병·알레르기·복용약), 혈당·혈압 기록, 하루 건강 미션과 대시보드 달성률</li><li>알약 사진 업로드(GPT-4o-mini API 연동)와 업로드 기록</li><li>생활 안내 가이드가 화면에 늦게 뜨는 문제 처리 (RAG 연결은 팀원 담당)</li></ul></div>
+      <div><h3>기술</h3><p>FastAPI, Tortoise ORM, MySQL, Redis, Docker Compose, nginx, AWS, GitHub Actions</p></div>
     </div>
   </div>
   <div class="pbs">
@@ -125,35 +125,35 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
       <article class="pb">
         <div class="hd"><h4>다시 로그인하거나 탈퇴해도 예전 토큰이 통과함</h4><div class="res"><b>JWT + Redis</b><span>요청마다 세션 대조</span></div></div>
         <div><b class="lab">문제</b><p>JWT는 서명만 맞으면 만료 전까지 통과해서, 다른 곳에서 다시 로그인하거나 탈퇴해도 예전 토큰을 막을 수 없습니다.</p></div>
-        <div><b class="lab">해결</b><p>로그인할 때 발급한 access token을 Redis에 만료 시간과 함께 저장하고, 요청마다 JWT 검증에 더해 Redis의 값과 같은지 확인합니다. 다시 로그인하면 값이 바뀌고 탈퇴하면 값이 지워져, 예전 토큰은 거부됩니다.</p></div>
+        <div><b class="lab">해결</b><p>로그인할 때 발급한 access token을 Redis에 만료 시간과 함께 저장하고, 요청마다 JWT 검증에 더해 Redis의 값과 같은지 확인합니다. 다시 로그인하면 값이 바뀌고 탈퇴하면 지워져 예전 토큰은 거부됩니다.</p></div>
       </article>
       <article class="pb">
-        <div class="hd"><h4>LLM 가이드를 만드는 동안 화면이 멈춤</h4><div class="res"><b>응답 먼저</b><span>생성은 백그라운드</span></div></div>
-        <div><b class="lab">문제</b><p>건강 정보로 생활 가이드를 만들 때 LLM 응답을 기다리느라 API 응답이 늦어졌습니다.</p></div>
-        <div><b class="lab">해결</b><p>저장된 가이드를 먼저 돌려주고, 새 가이드는 FastAPI BackgroundTasks로 복약·질병·생활 세 부분을 병렬 생성합니다. 부분마다 생성 중 표시를 두어 화면이 상태를 보여 주고, 혈압·혈당·처방전을 저장하면 조건에 따라 다시 만듭니다.</p></div>
+        <div class="hd"><h4>생활 안내 가이드가 화면에 늦게 뜸</h4><div class="res"><b>응답 먼저</b><span>생성은 백그라운드</span></div></div>
+        <div><b class="lab">문제</b><p>건강 정보로 생활 가이드를 만들 때 LLM 응답을 기다리느라 화면이 한참 비어 있었습니다.</p></div>
+        <div><b class="lab">해결</b><p>저장된 가이드를 먼저 돌려주고, 새 가이드는 FastAPI BackgroundTasks로 복약·질병·생활 세 부분을 병렬 생성합니다. 부분마다 생성 중 상태를 저장해 화면이 상태를 보여 주고, 혈압·혈당·건강정보를 저장하면 다시 만듭니다.</p></div>
       </article>
       <article class="pb">
-        <div class="hd"><h4>소셜 로그인 사용자의 가입 처리</h4><div class="res"><b>OAuth 2.0</b><span>같은 인증 흐름으로</span></div></div>
-        <div><b class="lab">문제</b><p>구글·네이버로 들어온 사용자는 비밀번호가 없어 기존 회원 테이블과 가입 흐름에 맞지 않았습니다.</p></div>
-        <div><b class="lab">해결</b><p>OAuth로 받은 이메일로 기존 회원을 찾고, 없으면 임의 비밀번호로 계정을 만들어 같은 JWT·세션 흐름을 쓰게 했습니다.</p></div>
+        <div class="hd"><h4>할 일이 알람·AI 추천·직접 입력으로 흩어짐</h4><div class="res"><b>하루 건강 미션</b><span>세 출처를 한 목록으로</span></div></div>
+        <div><b class="lab">문제</b><p>복약·혈압·혈당 측정 알람, AI가 추천한 생활 플랜, 사용자가 정한 목표가 각각 따로 있었습니다.</p></div>
+        <div><b class="lab">해결</b><p>세 출처를 종류(pill, llm, self)로 구분해 하루 체크리스트 하나로 모으고, 알람이나 추천이 바뀌면 해당 종류만 지우고 다시 채웁니다. 완료 비율은 대시보드에 달성률로 보여 줍니다.</p></div>
       </article>
       <article class="pb">
         <div class="hd"><h4>외부 AI API를 그대로 믿지 않음</h4><div class="res"><b>읽기는 API</b><span>판단은 코드와 DB</span></div></div>
         <div><b class="lab">문제</b><p>알약 사진에서 GPT-4o-mini API에 약 이름을 물으면 다른 약 이름을 답했습니다.</p></div>
         <div><b class="lab">해결</b><p>이름 대신 각인·색상·모양·제형만 JSON으로 받고, 후보는 DB에서 찾아 코드로 점수를 매깁니다. 'T'를 '1'로 잘못 읽는 것처럼 헷갈리는 글자도 코드에서 함께 비교합니다.</p></div>
       </article>
-    <div class="end"><div><h4>배운 점</h4><p>한 달 안에 필수·선택 기능을 모두 끝내려고 팀원이 막히는 부분을 같이 풀면서 진행했습니다. 외부 AI API는 응답이 느리고 틀릴 수 있다는 전제로, 백그라운드 처리와 코드 검증을 붙여 서비스에 넣었습니다.</p></div><div><h4>한계와 다음</h4><p>자동 테스트 코드와 모니터링은 없습니다. 식약처 약 정보 매주 자동 업데이트는 구현했지만 실제로 도는 것은 확인하지 못했습니다.</p></div></div>
+    <div class="end"><div><h4>배운 점</h4><p>한 달 안에 필수·선택 기능을 모두 끝내려고 팀원이 막히는 부분을 같이 풀면서 진행했습니다. 외부 AI API는 느리고 틀릴 수 있다는 전제로, 백그라운드 처리와 코드 검증을 붙여 서비스에 넣었습니다.</p></div><div><h4>한계와 다음</h4><p>자동 테스트 코드와 모니터링은 없습니다. 로그아웃은 쿠키만 지우고 Redis 세션은 남겨 두었습니다. 다음에는 테스트와 로그아웃 시 세션 삭제를 먼저 넣겠습니다.</p></div></div>
   </div>
 </div></section>
 <section id="drug-agent" class="llm"><div class="w">
   <div class="ph">
-    <div><span class="kind">LLM · Agent</span><h2>의약품 설명서 상담 Agent</h2><span class="when">2026.12 · 개인 프로젝트</span></div>
+    <div><span class="kind">LLM · Agent</span><h2>의약품 설명서 상담 Agent</h2><span class="when">2026.12 · 개인 프로젝트 (팀 프로젝트 이후)</span></div>
     <div class="lk"><a class="btn" href="drug-agent/">자세히 보기</a><a class="btn" href="https://github.com/ejrtn/llm/tree/main/drug-agent">GitHub</a></div>
   </div>
   <div class="ov">
     <figure><img src="img/drug-demo.jpg" width="1400" height="1040" loading="lazy" alt="약 설명서 상담 데모. 돌 안 된 아기에게 먹여도 되는지 묻자 설명서의 금지 문장을 원문으로 보여 준다"><figcaption>실제 데모 화면. "돌 안 된 아기"를 설명서의 "만 12개월 미만" 금지 문장으로 연결했습니다.</figcaption></figure>
     <div class="tx">
-      <div><h3>개요</h3><p>"돌 지난 아이도 먹어도 돼요?" 같은 일상 질문에 식약처 설명서의 원문으로 답하는 서비스입니다. 의약품 4,741개의 설명서와 병용금기 1,839쌍을 씁니다.</p></div>
+      <div><h3>개요</h3><p>Cloud9 Care에서 식약처 약 데이터와 LLM API를 다뤄 본 뒤, 이어서 혼자 만든 서비스입니다. "돌 지난 아이도 먹어도 돼요?" 같은 질문에 설명서 원문으로 답하고, 의약품 4,741개의 설명서와 병용금기 1,839쌍을 씁니다. 이번에는 API를 빌려 쓰지 않고 모델을 직접 학습해 서빙했습니다.</p></div>
       <div><h3>맡은 일</h3><ul><li>서비스 기획, 데이터 수집, 평가 530문항 설계</li><li>라우터와 문장 고르기 LoRA 어댑터 2개 학습</li><li>FastAPI 서버와 웹 데모, 응답 속도 개선</li><li>코드는 Claude Code와 함께 작성, 무엇을 재고 버릴지는 직접 결정</li></ul></div>
       <div><h3>기술</h3><p>Qwen2.5-3B, LoRA, llama.cpp, vLLM, FastAPI</p></div>
     </div>
