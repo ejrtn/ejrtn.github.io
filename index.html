@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>유덕수 포트폴리오</title>
-<meta name="description" content="서버·웹 개발 2년 5개월, LLM 서비스까지 직접 만든 유덕수의 포트폴리오. 경력, 의약품 상담 Agent, 알약 사진 식별.">
+<meta name="description" content="서버·웹 개발 2년 5개월, LLM 서비스까지 직접 만든 유덕수의 포트폴리오. 경력, 헬스케어 웹 서비스, 의약품 상담 Agent.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ejrtn.github.io/">
 <meta property="og:title" content="유덕수 포트폴리오">
-<meta property="og:description" content="서버·웹 개발 2년 5개월 · 의약품 상담 Agent · 알약 사진 식별">
+<meta property="og:description" content="서버·웹 개발 2년 5개월 · 헬스케어 웹 서비스 · 의약품 상담 Agent">
 <meta property="og:image" content="https://ejrtn.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,12 +87,12 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
 </style>
 </head>
 <body>
-<nav aria-label="프로젝트"><div class="w"><a href="#career">경력</a><a href="#drug-agent">의약품 상담 Agent</a><a href="#pill">알약 식별</a></div></nav>
+<nav aria-label="프로젝트"><div class="w"><a href="#career">경력</a><a href="#pill">헬스케어 웹 서비스</a><a href="#drug-agent">의약품 상담 Agent</a></div></nav>
 <header class="w">
   <span class="role">서버·웹 개발 2년 5개월 · LLM 서비스</span>
   <h1>유덕수</h1>
   <p class="head">서버와 화면을 만들고, 필요한 곳에 LLM을 붙여, 직접 재서 검증합니다</p>
-  <div class="intro"><p>빅데이터 회사에서 2년 5개월 동안 Spring Boot·Node.js·React로 분석 솔루션을 개발해 사내 서버에 배포했고, 폐쇄망 분석 시스템을 Python·SQL·crontab으로 유지보수했습니다.</p><p>이후 LLM까지 영역을 넓혀 의약품 상담 Agent를 데이터 준비부터 학습, 평가, API 서버, 웹 화면까지 혼자 만들었습니다. 팀 프로젝트(4명, 팀장)에서는 알약 사진 식별을 맡아 AWS에 배포했습니다.</p><p>평균 점수만 보지 않습니다. 실패한 사례를 찾아 원인을 확인하고, 고친 뒤 같은 조건으로 다시 잽니다. 효과가 없던 방법은 근거와 함께 버립니다.</p></div>
+  <div class="intro"><p>빅데이터 회사에서 2년 5개월 동안 Spring Boot·Node.js·React로 분석 솔루션을 개발해 사내 서버에 배포했고, 폐쇄망 분석 시스템을 Python·SQL·crontab으로 유지보수했습니다.</p><p>이후 LLM까지 영역을 넓혀 의약품 상담 Agent를 데이터 준비부터 학습, 평가, API 서버, 웹 화면까지 혼자 만들었습니다. 팀 프로젝트(4명, 팀장)에서는 헬스케어 웹 서비스의 회원·인증, 건강 기록, 알약 업로드를 맡아 AWS에 배포했습니다.</p><p>평균 점수만 보지 않습니다. 실패한 사례를 찾아 원인을 확인하고, 고친 뒤 같은 조건으로 다시 잽니다. 효과가 없던 방법은 근거와 함께 버립니다.</p></div>
   <div class="contact">
     <a class="btn p" href="yudeoksu-portfolio.pdf">PDF로 보기</a>
     <a class="btn" href="https://github.com/ejrtn">GitHub</a>
@@ -100,12 +100,50 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
     <button class="copy" id="copy" type="button">이메일 복사</button>
   </div>
   <div class="figs"><div class="fig"><b>49.5 → 7.7초</b><span>의약품 상담 응답 시간</span><small>노트북, 같은 10문항 평균</small></div><div class="fig"><b>.206 → .743</b><span>돌려 묻는 질문에서 필요한 문장을 찾은 비율</span><small>학습 전 3B와 최종 모델, 같은 200문항</small></div><div class="fig"><b>2년 5개월</b><span>서버·웹 개발 경력</span><small>Spring Boot, Node.js, React, 사내 서버 배포</small></div></div>
-  <dl class="skills"><dt>서버·웹</dt><dd>Java, Spring Boot, Python, FastAPI, Node.js, React</dd><dt>데이터·배포</dt><dd>SQL, MySQL, Docker, AWS, Linux(crontab), 공공데이터 API</dd><dt>LLM</dt><dd>Agent 도구 호출, RAG, LoRA 파인튜닝, llama.cpp Q8 GGUF 서빙, GPT-4o-mini Vision</dd><dt>평가</dt><dd>평가 530문항 설계, 단계별 성능 측정, 실패 사례 분석</dd></dl>
+  <dl class="skills"><dt>서버·웹</dt><dd>Java, Spring Boot, Python, FastAPI, Node.js, React</dd><dt>데이터·배포</dt><dd>SQL, MySQL, Redis, Docker Compose, nginx, AWS, GitHub Actions, Linux(crontab)</dd><dt>LLM</dt><dd>Agent 도구 호출, RAG, LoRA 파인튜닝, llama.cpp Q8 GGUF 서빙, GPT-4o-mini Vision</dd><dt>평가</dt><dd>평가 530문항 설계, 단계별 성능 측정, 실패 사례 분석</dd></dl>
 </header>
 <main>
 <section id="career" class="cv"><div class="w">
   <div class="ph"><div><span class="kind">경력</span><h2>어니컴 빅데이터사업부 · 대리</h2><span class="when">2021.05 ~ 2023.09 · 2년 5개월</span></div></div>
   <div class="cr"><article><h3>ankus 분석 솔루션 고도화</h3><small>Spring Boot</small><ul><li>분석가가 매번 직접 실행하던 Python 분석 코드를, UI에서 날짜만 설정하면 자동 실행되게 하는 기능</li><li>DB 등록, SQL(SELECT) 조회, 파일 관리, 실행 기록(로그) 확인 화면</li><li>사내 서버에 배포해 분석가들이 업무에 사용</li></ul></article><article><h3>지도 시각화</h3><small>Node.js, React</small><ul><li>좌표 데이터를 받아 지도 위에 표시하는 화면</li><li>매뉴얼 작성 및 고객사에 코드 전달</li></ul></article><article><h3>분석 시스템 고도화·유지보수</h3><small>Python, SQL, crontab, 폐쇄망</small><ul><li>분석 시스템 초기 설정 (라이브러리, 네트워크)</li><li>Python 분석 코드를 SQL로 바꿔 분석 완료 시간을 기존 대비 절반 이상 단축</li><li>매일 로그를 확인해 문제 해결, DB가 바뀔 때마다 SQL 수정</li><li>대용량 데이터를 다루며 협력 업체와 함께 작업</li></ul></article></div>
+</div></section>
+<section id="pill" class="pill"><div class="w">
+  <div class="ph">
+    <div><span class="kind">웹 서비스 · 팀 프로젝트 (팀장)</span><h2>Cloud9 Care 헬스케어 웹 서비스</h2><span class="when">2026.02 ~ 2026.03 · 4명, 1개월</span></div>
+    <div class="lk"><a class="btn" href="https://github.com/ejrtn/cloud9_care/blob/main/app/dependencies/security.py">인증 코드</a><a class="btn" href="https://github.com/ejrtn/cloud9_care">GitHub</a></div>
+  </div>
+  <div class="ov">
+    <figure><img src="img/pill-demo.jpg" width="884" height="566" loading="lazy" alt="알약 앞뒤 사진 두 장을 올리면 각인, 색상, 모양, 제형을 읽고 후보 세 개를 보여 주는 화면"><figcaption>실제 서비스 화면(알약 업로드). 사진 두 장을 올리면 후보 3개를 보여 주고 복용약으로 등록합니다.</figcaption></figure>
+    <div class="tx">
+      <div><h3>개요</h3><p>처방전과 복약, 혈압·혈당 같은 건강 기록을 관리하는 웹 서비스입니다. 팀장으로 필수·선택 기능을 모두 구현했고, 저는 회원·인증, 건강 기록, 알약 업로드의 API와 화면을 맡았습니다.</p></div>
+      <div><h3>맡은 일</h3><ul><li>팀장 (4명, 1개월), 필수·선택 기능 모두 구현, AWS에 배포해 무료 도메인으로 휴대폰·PC 테스트</li><li>회원가입(이메일 인증), 아이디·비밀번호 찾기, 회원정보 변경, 탈퇴, 구글·네이버 로그인</li><li>JWT + Redis 세션 인증, 건강 프로필·혈압·혈당 기록 API와 화면, 대시보드</li><li>알약 사진 업로드(GPT-4o-mini API 연동)와 업로드 기록, LLM 생활 가이드 백그라운드 생성</li><li>pre-commit 추가, 팀 CI(ruff lint·format) 통과하도록 정리</li></ul></div>
+      <div><h3>기술</h3><p>FastAPI, Tortoise ORM, MySQL, Redis, MongoDB, Docker Compose, nginx, AWS, GitHub Actions</p></div>
+    </div>
+  </div>
+  <div class="pbs">
+    <h3>문제와 해결</h3>
+      <article class="pb">
+        <div class="hd"><h4>다시 로그인하거나 탈퇴해도 예전 토큰이 통과함</h4><div class="res"><b>JWT + Redis</b><span>요청마다 세션 대조</span></div></div>
+        <div><b class="lab">문제</b><p>JWT는 서명만 맞으면 만료 전까지 통과해서, 다른 곳에서 다시 로그인하거나 탈퇴해도 예전 토큰을 막을 수 없습니다.</p></div>
+        <div><b class="lab">해결</b><p>로그인할 때 발급한 access token을 Redis에 만료 시간과 함께 저장하고, 요청마다 JWT 검증에 더해 Redis의 값과 같은지 확인합니다. 다시 로그인하면 값이 바뀌고 탈퇴하면 값이 지워져, 예전 토큰은 거부됩니다.</p></div>
+      </article>
+      <article class="pb">
+        <div class="hd"><h4>LLM 가이드를 만드는 동안 화면이 멈춤</h4><div class="res"><b>응답 먼저</b><span>생성은 백그라운드</span></div></div>
+        <div><b class="lab">문제</b><p>건강 정보로 생활 가이드를 만들 때 LLM 응답을 기다리느라 API 응답이 늦어졌습니다.</p></div>
+        <div><b class="lab">해결</b><p>저장된 가이드를 먼저 돌려주고, 새 가이드는 FastAPI BackgroundTasks로 복약·질병·생활 세 부분을 병렬 생성합니다. 부분마다 생성 중 표시를 두어 화면이 상태를 보여 주고, 혈압·혈당·처방전을 저장하면 조건에 따라 다시 만듭니다.</p></div>
+      </article>
+      <article class="pb">
+        <div class="hd"><h4>소셜 로그인 사용자의 가입 처리</h4><div class="res"><b>OAuth 2.0</b><span>같은 인증 흐름으로</span></div></div>
+        <div><b class="lab">문제</b><p>구글·네이버로 들어온 사용자는 비밀번호가 없어 기존 회원 테이블과 가입 흐름에 맞지 않았습니다.</p></div>
+        <div><b class="lab">해결</b><p>OAuth로 받은 이메일로 기존 회원을 찾고, 없으면 임의 비밀번호로 계정을 만들어 같은 JWT·세션 흐름을 쓰게 했습니다.</p></div>
+      </article>
+      <article class="pb">
+        <div class="hd"><h4>외부 AI API를 그대로 믿지 않음</h4><div class="res"><b>읽기는 API</b><span>판단은 코드와 DB</span></div></div>
+        <div><b class="lab">문제</b><p>알약 사진에서 GPT-4o-mini API에 약 이름을 물으면 다른 약 이름을 답했습니다.</p></div>
+        <div><b class="lab">해결</b><p>이름 대신 각인·색상·모양·제형만 JSON으로 받고, 후보는 DB에서 찾아 코드로 점수를 매깁니다. 'T'를 '1'로 잘못 읽는 것처럼 헷갈리는 글자도 코드에서 함께 비교합니다.</p></div>
+      </article>
+    <div class="end"><div><h4>배운 점</h4><p>한 달 안에 필수·선택 기능을 모두 끝내려고 팀원이 막히는 부분을 같이 풀면서 진행했습니다. 외부 AI API는 응답이 느리고 틀릴 수 있다는 전제로, 백그라운드 처리와 코드 검증을 붙여 서비스에 넣었습니다.</p></div><div><h4>한계와 다음</h4><p>자동 테스트 코드와 모니터링은 없습니다. 식약처 약 정보 매주 자동 업데이트는 구현했지만 실제로 도는 것은 확인하지 못했습니다.</p></div></div>
+  </div>
 </div></section>
 <section id="drug-agent" class="llm"><div class="w">
   <div class="ph">
@@ -143,44 +181,6 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
         <div><b class="lab">해결</b><p>이름이 문자로 맞을 때만 답하고, 아니면 후보를 보여 주며 되묻습니다. 실제 데모에 "타이레롤"을 넣으면 타이레놀 제품들을 보여 주고 어떤 약인지 묻습니다.</p></div>
       </article>
     <div class="end"><div><h4>배운 점</h4><p>모델에는 도구와 문장을 고르는 일만 맡기고 나이 비교와 답변 표시는 코드에 두었습니다. 단계가 나뉘어 있어 어디서 틀렸는지 바로 찾을 수 있었습니다.</p></div><div><h4>한계와 다음</h4><p>평가 질문과 정답 판정은 LLM으로 만들고 다른 모델로 교차 점검했습니다. 사람이 검수한 정답은 아닙니다.</p></div></div>
-  </div>
-</div></section>
-<section id="pill" class="pill"><div class="w">
-  <div class="ph">
-    <div><span class="kind">Vision LLM · 팀 프로젝트</span><h2>알약 사진 식별 (Cloud9 Care)</h2><span class="when">2026.02 ~ 2026.03 · 팀 프로젝트</span></div>
-    <div class="lk"><a class="btn" href="https://github.com/ejrtn/cloud9_care/blob/main/app/services/upload.py">식별 코드</a><a class="btn" href="https://github.com/ejrtn/cloud9_care">GitHub</a></div>
-  </div>
-  <div class="ov">
-    <figure><img src="img/pill-demo.jpg" width="884" height="566" loading="lazy" alt="알약 앞뒤 사진 두 장에서 각인 CRED, 검정, 타원형, 연질캡슐을 읽고 후보 세 개를 보여 주는 화면"><figcaption>실제 서비스 화면. 앞뒤 사진에서 각인, 색상, 모양, 제형을 읽고 점수가 높은 후보 3개를 보여 줍니다.</figcaption></figure>
-    <div class="tx">
-      <div><h3>개요</h3><p>처방전과 복약, 건강 기록을 관리하는 웹 서비스입니다. 그중 알약 앞뒤 사진을 올리면 식약처 약 정보와 비교해 후보 3개를 찾아 주는 기능을 맡았습니다.</p></div>
-      <div><h3>맡은 일</h3><ul><li>팀장 (4명, 1개월), 필수·선택 기능을 모두 구현하고 AWS에 배포해 무료 도메인으로 기능 테스트</li><li>알약 사진 업로드부터 특성 읽기, 후보 조회, 점수 계산, 결과 저장까지</li><li>효능·사용법이 비어 있는 약은 LLM으로 채우고 출처를 AI로 표시</li><li>식약처 API 연동, 매주 자동 업데이트 구현 (실제 동작은 확인 못 함)</li><li>회원가입, 구글·네이버 로그인, 질병 입력, 오늘의 실행 플랜, 혈압·혈당 기록, RAG</li></ul></div>
-      <div><h3>기술</h3><p>GPT-4o-mini Vision, FastAPI, MySQL, 식약처 낱알식별·e약은요 API</p></div>
-    </div>
-  </div>
-  <div class="pbs">
-    <h3>문제와 해결</h3>
-      <article class="pb">
-        <div class="hd"><h4>YOLO11 + PaddleOCR이 각인을 못 읽음</h4><div class="res"><b>OCR → Vision</b><span>각인을 읽는 방식</span></div></div>
-        <div><b class="lab">문제</b><p>집에 있는 알약 6개를 직접 찍어 보니 YOLO11로 알약 자르기는 5개가 제대로 됐지만, PaddleOCR에서 새겨진 글자가 아예 나오지 않았습니다.</p></div>
-        <div><b class="lab">해결</b><p>글자만 읽는 OCR 대신, 사진 전체를 보는 GPT-4o-mini Vision으로 바꿨습니다.</p></div>
-      </article>
-      <article class="pb">
-        <div class="hd"><h4>GPT가 엉뚱한 약 이름을 답함</h4><div class="res"><b>이름 → 특성</b><span>GPT에 맡긴 일</span></div></div>
-        <div><b class="lab">문제</b><p>사진만 주고 이름을 물으면 잘못 읽고 다른 약을 답했습니다.</p></div>
-        <div><b class="lab">해결</b><p>이름은 묻지 않고 각인, 색상, 모양, 제형만 읽게 했습니다. 약은 읽은 특성을 식약처 약 정보와 비교해 찾습니다.</p></div>
-      </article>
-      <article class="pb">
-        <div class="hd"><h4>GPT가 'T'를 '1'로 잘못 읽음</h4><div class="res"><b>T ↔ 1</b><span>같은 묶음으로 비교</span></div></div>
-        <div><b class="lab">문제</b><p>GPT-4o-mini가 각인의 글자 'T'를 모양이 비슷한 숫자 '1'로 잘못 읽었습니다.</p></div>
-        <div><b class="lab">해결</b><p>헷갈리기 쉬운 글자를 T·I·1·L처럼 묶고, 묶음 안의 다른 글자로 바꾼 각인도 함께 비교합니다.</p></div>
-      </article>
-      <article class="pb">
-        <div class="hd"><h4>GPT가 제형을 잘못 읽음</h4><div class="res"><b>기준 추가</b><span>GPT에 준 프롬프트</span></div></div>
-        <div><b class="lab">문제</b><p>GPT-4o-mini가 사진만 보고는 연질캡슐과 경질캡슐 같은 제형을 잘못 구분했습니다.</p></div>
-        <div><b class="lab">해결</b><p>프롬프트에 "투명하고 액체가 들어있으면 연질캡슐, 조립된 형태면 경질캡슐"이라는 구분 기준을 넣었더니 제대로 읽었습니다.</p></div>
-      </article>
-    <div class="end"><div><h4>배운 점</h4><p>LLM에 답을 통째로 맡기기보다, 읽는 일만 맡기고 판단은 확인할 수 있는 코드에 두는 편이 나았습니다. 의약품 상담 Agent도 같은 원칙으로 만들었습니다.</p></div><div><h4>한계와 다음</h4><p>정답을 붙인 사진으로 정확도를 재지 못했습니다. 화면의 60%도 정확도가 아니라 특성이 맞은 정도입니다. LLM이 채운 약 정보도 검증하지 못했습니다. 다음은 평가 사진을 모으는 일입니다.</p></div></div>
   </div>
 </div></section>
 </main>
