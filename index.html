@@ -100,7 +100,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
     <button class="copy" id="copy" type="button">이메일 복사</button>
   </div>
   <div class="figs"><div class="fig"><b>49.5 → 7.7초</b><span>의약품 상담 응답 시간</span><small>노트북, 같은 10문항 평균</small></div><div class="fig"><b>.206 → .743</b><span>돌려 묻는 질문에서 필요한 문장을 찾은 비율</span><small>학습 전 3B와 최종 모델, 같은 200문항</small></div><div class="fig"><b>2년 5개월</b><span>서버·웹 개발 경력</span><small>Spring Boot, Node.js, React, 사내 서버 배포</small></div></div>
-  <dl class="skills"><dt>서버·웹</dt><dd>Java, Spring Boot, Python, FastAPI, Node.js, React</dd><dt>데이터·배포</dt><dd>SQL, MySQL, Redis, Docker Compose, nginx, AWS, GitHub Actions, Linux(crontab)</dd><dt>LLM</dt><dd>Agent 도구 호출, RAG, LoRA 파인튜닝, llama.cpp Q8 GGUF 서빙, GPT-4o-mini Vision</dd><dt>평가</dt><dd>평가 530문항 설계, 단계별 성능 측정, 실패 사례 분석</dd></dl>
+  <dl class="skills"><dt>서버·웹</dt><dd>Java, Spring Boot, Python, FastAPI, Node.js, React</dd><dt>데이터·배포</dt><dd>SQL, MySQL, Redis, Docker Compose, nginx, AWS, GitHub Actions, Linux(crontab)</dd><dt>LLM</dt><dd>Agent 도구 호출, RAG, LoRA 파인튜닝, llama.cpp Q8 GGUF 서빙, MCP 서버, GPT-4o-mini Vision</dd><dt>평가·운영</dt><dd>평가 530문항 설계, 단계별 성능 측정, 임베딩 검색 비교(FAISS), pytest, 요청 기록(tracing)</dd></dl>
 </header>
 <main>
 <section id="career" class="cv"><div class="w">
@@ -116,7 +116,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
     <figure><img src="img/pill-demo.jpg" width="884" height="566" loading="lazy" alt="알약 앞뒤 사진 두 장을 올리면 각인, 색상, 모양, 제형을 읽고 후보 세 개를 보여 주는 화면"><figcaption>실제 서비스 화면(알약 업로드). 사진 두 장을 올리면 후보 3개를 보여 주고 복용약으로 등록합니다.</figcaption></figure>
     <div class="tx">
       <div><h3>개요</h3><p>처방전과 복약, 혈압·혈당 같은 건강 기록을 관리하는 웹 서비스입니다. 팀장으로 필수·선택 기능을 모두 구현했고, 저는 회원 기능 전체와 건강정보·혈당·혈압, 하루 건강 미션, 알약 업로드를 맡았습니다.</p></div>
-      <div><h3>맡은 일</h3><ul><li>팀장 (4명, 1개월), 필수·선택 기능 모두 구현, AWS에 배포해 무료 도메인으로 휴대폰·PC 테스트</li><li>회원 기능 전체: 회원가입(이메일 인증), 로그인(JWT + Redis 세션), 구글·네이버 로그인, 마이페이지(정보·비밀번호 변경, 아이디·비밀번호 찾기, 탈퇴, 알림 설정)</li><li>건강정보(질병·알레르기·복용약), 혈당·혈압 기록, 하루 건강 미션과 대시보드 달성률</li><li>알약 사진 업로드(GPT-4o-mini API 연동)와 업로드 기록</li><li>생활 안내 가이드가 화면에 늦게 뜨는 문제 처리 (RAG 연결은 팀원 담당)</li></ul></div>
+      <div><h3>맡은 일</h3><ul><li>팀장 (4명, 1개월), 필수·선택 기능 모두 구현, AWS에 배포해 무료 도메인으로 휴대폰·PC 테스트</li><li>초기 설계: API 명세서(40개)와 엔티티(DB 모델) 작성</li><li>회원 기능 전체: 회원가입(이메일 인증), 로그인(JWT + Redis 세션), 구글·네이버 로그인, 마이페이지</li><li>건강정보, 혈당·혈압 기록, 하루 건강 미션과 대시보드, 처방전 등록·취소, 알약 사진 업로드(GPT-4o-mini API)</li><li>식약처 약 정보 동기화와 LLM 보강 배치, 생활 안내 가이드가 늦게 뜨는 문제 처리 (RAG 연결은 팀원 담당)</li></ul></div>
       <div><h3>기술</h3><p>FastAPI, Tortoise ORM, MySQL, Redis, Docker Compose, nginx, AWS, GitHub Actions</p></div>
     </div>
   </div>
@@ -138,11 +138,11 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
         <div><b class="lab">해결</b><p>세 출처를 종류(pill, llm, self)로 구분해 하루 체크리스트 하나로 모으고, 알람이나 추천이 바뀌면 해당 종류만 지우고 다시 채웁니다. 완료 비율은 대시보드에 달성률로 보여 줍니다.</p></div>
       </article>
       <article class="pb">
-        <div class="hd"><h4>외부 AI API를 그대로 믿지 않음</h4><div class="res"><b>읽기는 API</b><span>판단은 코드와 DB</span></div></div>
-        <div><b class="lab">문제</b><p>알약 사진에서 GPT-4o-mini API에 약 이름을 물으면 다른 약 이름을 답했습니다.</p></div>
-        <div><b class="lab">해결</b><p>이름 대신 각인·색상·모양·제형만 JSON으로 받고, 후보는 DB에서 찾아 코드로 점수를 매깁니다. 'T'를 '1'로 잘못 읽는 것처럼 헷갈리는 글자도 코드에서 함께 비교합니다.</p></div>
+        <div class="hd"><h4>약 정보 전체를 바꾸는 동안 서비스가 흔들림</h4><div class="res"><b>임시 테이블</b><span>트랜잭션으로 한 번에 교체</span></div></div>
+        <div><b class="lab">문제</b><p>식약처 API 두 개에서 약 정보를 다시 받는 동안 조회 결과가 섞이고, 효능이 비어 있는 약도 많았습니다.</p></div>
+        <div><b class="lab">해결</b><p>임시 테이블에 먼저 받고, 비어 있는 약만 LLM으로 채운 뒤 트랜잭션 하나로 본 테이블과 바꿉니다. LLM은 20개씩 묶어 동시에 5묶음까지 요청합니다.</p></div>
       </article>
-    <div class="end"><div><h4>배운 점</h4><p>한 달 안에 필수·선택 기능을 모두 끝내려고 팀원이 막히는 부분을 같이 풀면서 진행했습니다. 외부 AI API는 느리고 틀릴 수 있다는 전제로, 백그라운드 처리와 코드 검증을 붙여 서비스에 넣었습니다.</p></div><div><h4>한계와 다음</h4><p>자동 테스트 코드와 모니터링은 없습니다. 로그아웃은 쿠키만 지우고 Redis 세션은 남겨 두었습니다. 다음에는 테스트와 로그아웃 시 세션 삭제를 먼저 넣겠습니다.</p></div></div>
+    <div class="end"><div><h4>배운 점</h4><p>한 달 안에 필수·선택 기능을 모두 끝내려고 팀원이 막히는 부분을 같이 풀면서 진행했습니다. 외부 AI API는 느리고 틀릴 수 있다는 전제로, 백그라운드 처리와 코드 검증을 붙여 서비스에 넣었습니다.</p></div><div><h4>한계와 다음</h4><p>자동 테스트 코드와 모니터링은 없습니다. 약 정보 동기화를 매주 자동으로 돌리는 것은 실제로 확인하지 못했습니다. 로그아웃은 쿠키만 지우고 Redis 세션은 남겨 두었습니다. 다음에는 테스트와 로그아웃 시 세션 삭제를 먼저 넣겠습니다.</p></div></div>
   </div>
 </div></section>
 <section id="drug-agent" class="llm"><div class="w">
@@ -154,8 +154,8 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
     <figure><img src="img/drug-demo.jpg" width="1400" height="1040" loading="lazy" alt="약 설명서 상담 데모. 돌 안 된 아기에게 먹여도 되는지 묻자 설명서의 금지 문장을 원문으로 보여 준다"><figcaption>실제 데모 화면. "돌 안 된 아기"를 설명서의 "만 12개월 미만" 금지 문장으로 연결했습니다.</figcaption></figure>
     <div class="tx">
       <div><h3>개요</h3><p>Cloud9 Care에서 식약처 약 데이터와 LLM API를 다뤄 본 뒤, 이어서 혼자 만든 서비스입니다. "돌 지난 아이도 먹어도 돼요?" 같은 질문에 설명서 원문으로 답하고, 의약품 4,741개의 설명서와 병용금기 1,839쌍을 씁니다. 이번에는 API를 빌려 쓰지 않고 모델을 직접 학습해 서빙했습니다.</p></div>
-      <div><h3>맡은 일</h3><ul><li>서비스 기획, 데이터 수집, 평가 530문항 설계</li><li>라우터와 문장 고르기 LoRA 어댑터 2개 학습</li><li>FastAPI 서버와 웹 데모, 응답 속도 개선</li><li>코드는 Claude Code와 함께 작성, 무엇을 재고 버릴지는 직접 결정</li></ul></div>
-      <div><h3>기술</h3><p>Qwen2.5-3B, LoRA, llama.cpp, vLLM, FastAPI</p></div>
+      <div><h3>맡은 일</h3><ul><li>서비스 기획, 데이터 수집, 평가 530문항 설계</li><li>라우터와 문장 고르기 LoRA 어댑터 2개 학습, 벡터 검색(FAISS)과 비교해 지금 방식 유지</li><li>FastAPI 서버와 웹 데모, 응답 속도 개선, MCP 서버, 요청 기록(단계별 시간) 화면</li><li>pytest 51개와 GitHub Actions CI. 코드는 Claude Code와 함께 작성, 무엇을 재고 버릴지는 직접 결정</li></ul></div>
+      <div><h3>기술</h3><p>Qwen2.5-3B, LoRA, llama.cpp, vLLM, FastAPI, MCP, pytest, GitHub Actions</p></div>
     </div>
   </div>
   <div class="pbs">
