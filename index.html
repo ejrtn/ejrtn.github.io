@@ -121,7 +121,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
     <figure><img src="img/pill-demo.jpg" width="884" height="566" loading="lazy" alt="알약 앞뒤 사진 두 장을 올리면 각인, 색상, 모양, 제형을 읽고 후보 세 개를 보여 주는 화면"><figcaption>실제 서비스 화면(알약 업로드). 사진 두 장을 올리면 후보 3개를 보여 주고 복용약으로 등록합니다.</figcaption></figure>
     <div class="tx">
       <div><h3>개요</h3><p>처방전과 복약, 혈압·혈당 같은 건강 기록을 관리하는 웹 서비스입니다. 팀장으로 필수·선택 기능을 모두 구현했고, 저는 회원 기능 전체와 건강정보·혈당·혈압, 하루 건강 미션, 알약 업로드를 맡았습니다.</p></div>
-      <div><h3>맡은 일</h3><ul><li>팀장 (4명, 1개월), 필수·선택 기능 모두 구현, AWS에 배포해 무료 도메인으로 휴대폰·PC 테스트</li><li>초기 설계: API 명세서(40개)와 엔티티(DB 모델) 작성</li><li>회원 기능 전체: 회원가입(이메일 인증), 로그인(JWT + Redis 세션), 구글·네이버 로그인, 마이페이지</li><li>건강정보, 혈당·혈압 기록, 하루 건강 미션과 대시보드, 처방전 등록·취소, 알약 사진 업로드(GPT-4o-mini API)</li><li>식약처 약 정보 동기화와 LLM 보강 배치, 생활 안내 가이드가 늦게 뜨는 문제 처리 (RAG 연결은 팀원 담당)</li></ul></div>
+      <div><h3>맡은 일</h3><ul><li>팀장 (4명, 1개월), 필수·선택 기능 모두 구현, AWS에 배포해 무료 도메인으로 휴대폰·PC 테스트</li><li>초기 설계: API 명세서(40개)와 엔티티(DB 모델) 작성</li><li>회원 기능 전체: 회원가입(이메일 인증), 로그인(JWT + Redis 세션), 구글·네이버 로그인, 마이페이지</li><li>건강정보, 혈당·혈압 기록, 하루 건강 미션과 대시보드, 알약 사진 업로드(GPT-4o-mini API)</li><li>식약처 약 정보 동기화와 LLM 보강 배치, 생활 안내 가이드가 늦게 뜨는 문제 처리 (RAG 연결은 팀원 담당)</li></ul></div>
       <div><h3>기술</h3><p>FastAPI, Tortoise ORM, MySQL, Redis, Docker Compose, nginx, AWS, GitHub Actions</p></div>
     </div>
   </div>
